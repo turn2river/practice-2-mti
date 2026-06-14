@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>AI Ассистент — NovaMind</title>
+  <!-- Google Fonts для современного минималистичного стиля -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container" id="appContainer">
+    <!-- Боковая панель статистики -->
+    <aside class="stats-sidebar" id="statsSidebar">
+      <div class="stats-header">
+        <div class="logo-icon">N</div>
+        <span class="stats-title">NovaMind AI</span>
+      </div>
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-label">Баланс</div>
+          <div class="metric-value" id="balanceDisplay">$15.00</div>
+          <div class="metric-sub">Лимит: $50.00</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Текущий запрос</div>
+          <div class="metric-value" id="currentCostDisplay">$0.00</div>
+          <div class="metric-sub" id="tokenLiveInfo">0 токенов</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Всего потрачено (сессия)</div>
+          <div class="metric-value" id="totalSpentDisplay">$0.00</div>
+          <div class="metric-sub" id="totalTokensDisplay">0 токенов</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="theme-toggle" id="themeToggle">
+        <span>☀️ Светлая тема</span>
+        <label class="switch">
+          <input type="checkbox" id="themeCheckbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </aside>
+
+    <!-- Основная часть чата -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <div class="mode-switcher" id="modeSwitcher">
+          <button class="mode-btn active" data-mode="ask">Ask</button>
+          <button class="mode-btn" data-mode="plan">Plan</button>
+          <button class="mode-btn" data-mode="agent">Agent</button>
+        </div>
+        <div class="header-actions">
+          <button class="topup-btn" id="topUpBtn">Пополнить баланс</button>
+          <button class="mobile-stats-btn" id="mobileStatsBtn">Статистика</button>
+        </div>
+      </header>
+
+      <div class="chat-messages" id="chatMessages">
+        <!-- Стартовое приветствие -->
+        <div class="message-row bot">
+          <div class="avatar">✨</div>
+          <div class="bubble">
+            <div class="meta">Ask режим</div>
+            Привет! Я AI-ассистент NovaMind. Выбери режим работы и задай вопрос. Для теста ошибки введи "error".
+          </div>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <div class="input-wrapper" id="inputWrapper">
+          <textarea id="userInput" rows="1" placeholder="Введите ваш запрос..."></textarea>
+          <button class="send-btn" id="sendBtn" aria-label="Отправить">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+          </button>
+          <button class="stop-btn hidden" id="stopBtn" aria-label="Остановить генерацию">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Top-up modal -->
+  <div id="topupModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="topupTitle">
+      <h3 id="topupTitle">Пополнить баланс</h3>
+      <p class="modal-note">Текущий баланс: <span id="modalCurrentBalance">$0.00</span>. Максимум — $50.00.</p>
+      <div class="topup-options">
+        <button class="topup-option" data-amount="5">$5</button>
+        <button class="topup-option" data-amount="15">$15</button>
+        <button class="topup-option" data-amount="50">$50</button>
+        <div class="topup-custom">
+          <label for="topupCustomInput">Другая сумма</label>
+          <input id="topupCustomInput" type="number" min="0" step="0.01" placeholder="Введите сумму">
+        </div>
+      </div>
+      <div class="modal-actions">
+        <div class="topup-error" id="topupError" aria-live="polite"></div>
+        <button id="topupConfirm" class="confirm-btn">Пополнить</button>
+        <button id="topupCancel" class="cancel-btn">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="controller.js"></script>
+</body>
+</html>
